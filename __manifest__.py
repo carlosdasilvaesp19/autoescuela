@@ -33,5 +33,16 @@
         'demo/demo.xml',
     ],
 	'application': True,
+
+    'data': [
+        'security/autoescuela_security.xml',
+        'security/ir.model.access.csv',
+        'data/autoescuela_sequence.xml',
+        'views/autoescuela_autoescuela_view.xml',
+        'views/autoescuela_profesor_view.xml',
+        'views/autoescuela_alumno_view.xml',
+        'views/autoescuela_examen_view.xml',
+        # 'views/autoescuela_menus.xml',  <-- Tu compañero lo añadirá al mergear el Punto 9
+    ],
 }
 
