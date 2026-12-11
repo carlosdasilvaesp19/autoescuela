@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_autoescuela_examen_tree" model="ir.ui.view">
+        <field name="name">autoescuela.examen.tree</field>
+        <field name="model">autoescuela.examen</field>
+        <field name="arch" type="xml">
+            <tree string="Exámenes">
+                <field name="name"/>
+                <field name="fecha"/>
+                <field name="precio"/>
+                <field name="moneda_id"/>
+                <field name="clases"/>
+                <field name="carnet"/>
+                <field name="aprobado"/>
+                <field name="alumno_id"/>
+                <field name="autoescuela_ids"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_autoescuela_examen_form" model="ir.ui.view">
+        <field name="name">autoescuela.examen.form</field>
+        <field name="model">autoescuela.examen</field>
+        <field name="arch" type="xml">
+            <form string="Examen">
+                <sheet>
+                    <group>
+                        <group string="INFORMACIÓN GENERAL">
+                            <field name="name"/>
+                            <field name="fecha"/>
+                            <field name="precio"/>
+                            <field name="moneda_id"/>
+                            <field name="clases"/>
+                            <field name="carnet"/>
+                            <field name="aprobado"/>
+                            <field name="alumno_id"/>
+                        </group>
+                        <group>
+                            <field name="autoescuela_ids"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_autoescuela_examen_calendar" model="ir.ui.view">
+        <field name="name">autoescuela.examen.calendar</field>
+        <field name="model">autoescuela.examen</field>
+        <field name="arch" type="xml">
+            <calendar string="Calendario de Exámenes" date_start="fecha" color="carnet">
+                <field name="display_name"/>
+            </calendar>
+        </field>
+    </record>
+
+    <record id="view_autoescuela_examen_search" model="ir.ui.view">
+        <field name="name">autoescuela.examen.search</field>
+        <field name="model">autoescuela.examen</field>
+        <field name="arch" type="xml">
+            <search string="Buscar Exámenes">
+                <field name="name"/>
+                <field name="carnet"/>
+                <field name="alumno_id"/>
+                <group expand="1" string="Agrupar por">
+                    <filter string="Carnet" name="group_by_carnet" context="{'group_by': 'carnet'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+</odoo>
