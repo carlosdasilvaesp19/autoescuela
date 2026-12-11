@@ -24,7 +24,9 @@
     # always loaded
     'data': [
         # 'security/ir.model.access.csv',
-                
+	'security/autoescuela_security.xml',
+	'security/ir.model.access.csv',
+	#'data/autoescuela_sequence.xml',
     ],
     # only loaded in demonstration mode
     'demo': [
