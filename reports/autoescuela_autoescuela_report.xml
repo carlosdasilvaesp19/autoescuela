@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_autoescuela_autoescuela" model="ir.actions.report">
+        <field name="name">Informe de autoescuela</field>
+        <field name="model">autoescuela.autoescuela</field>
+        <field name="report_type">qweb-html</field>
+        <field name="report_name">autoescuela.report_autoescuela_template</field>
+        <field name="report_file">autoescuela.report_autoescuela_template</field>
+        <field name="binding_model_id" ref="model_autoescuela_autoescuela"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="report_autoescuela_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2><span t-field="o.name"/></h2>
+                        <p><strong>Domicilio:</strong> <span t-field="o.domicilio"/></p>
+                        <p><strong>Localidad:</strong> <span t-field="o.localidad"/></p>
+                        <p><strong>Provincia:</strong> <span t-field="o.provincia"/></p>
+                        <p><strong>Contacto:</strong> <span t-field="o.contacto"/></p>
+                        <hr/>
+                        <h4>Exámenes</h4>
+                        <table class="table table-sm">
+                            <thead>
+                                <tr>
+                                    <th>Código</th>
+                                    <th>Fecha</th>
+                                    <th>Precio</th>
+                                    <th>Moneda</th>
+                                    <th>Clases</th>
+                                    <th>Carnet</th>
+                                    <th>Aprobado</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="o.examen_ids" t-as="ex">
+                                    <td><span t-field="ex.name"/></td>
+                                    <td><span t-field="ex.fecha"/></td>
+                                    <td><span t-field="ex.precio"/></td>
+                                    <td><span t-field="ex.moneda_id.name"/></td>
+                                    <td><span t-field="ex.clases"/></td>
+                                    <td><span t-field="ex.carnet"/></td>
+                                    <td><span t-esc="'Sí' if ex.aprobado else 'No'"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <hr/>
+                        <h4>Profesores asignados</h4>
+                        <table class="table table-sm">
+                            <thead>
+                                <tr>
+                                    <th>Nombre</th>
+                                    <th>DNI</th>
+                                    <th>Coche</th>
+                                    <th>Matrícula</th>
+                                    <th>Autoescuela</th>
+                                    <th>Incorporación</th>
+                                    <th>Antigüedad</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="o.profesor_ids" t-as="prof">
+                                    <td><span t-field="prof.name"/></td>
+                                    <td><span t-field="prof.dni"/></td>
+                                    <td><span t-field="prof.coche"/></td>
+                                    <td><span t-field="prof.matricula"/></td>
+                                    <td><span t-field="prof.autoescuela_id.name"/></td>
+                                    <td><span t-field="prof.incorporacion"/></td>
+                                    <td><span t-field="prof.antiguedad"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <hr/>
+                        <h4>Alumnos matriculados</h4>
+                        <table class="table table-sm">
+                            <thead>
+                                <tr>
+                                    <th>Nombre</th>
+                                    <th>DNI</th>
+                                    <th>Autoescuela</th>
+                                    <th>Profesor</th>
+                                    <th>Domicilio</th>
+                                    <th>Matrícula</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="o.alumno_ids" t-as="alum">
+                                    <td><span t-field="alum.name"/></td>
+                                    <td><span t-field="alum.dni"/></td>
+                                    <td><span t-field="alum.autoescuela_id.name"/></td>
+                                    <td><span t-field="alum.profesor_id.name"/></td>
+                                    <td><span t-field="alum.domicilio"/></td>
+                                    <td><span t-field="alum.matricula"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

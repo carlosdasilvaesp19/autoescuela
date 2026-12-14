@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 {
     'name': "autoescuela",
     'summary': "Gestión de autoescuelas, profesores, alumnos y exámenes",
