@@ -35,6 +35,10 @@ class Profesor(models.Model):
     autoescuela_id = fields.Many2one('autoescuela.autoescuela', string='Autoescuela asignada')
     alumno_ids = fields.One2many('autoescuela.alumno', 'profesor_id', string='Alumnos del profesor')
 
+    _sql_constraints = [
+        ('dni_profesor_unique', 'UNIQUE(dni)', 'Ya existe un profesor registrado con ese DNI.')
+    ]
+
     @api.depends('incorporacion')
     def _compute_antiguedad(self):
         hoy = date.today()
@@ -60,6 +64,10 @@ class Alumno(models.Model):
     autoescuela_id = fields.Many2one('autoescuela.autoescuela', string='Autoescuela')
     profesor_id = fields.Many2one('autoescuela.profesor', string='Profesor habitual')
     examen_ids = fields.One2many('autoescuela.examen', 'alumno_id', string='Exámenes')
+
+    _sql_constraints = [
+        ('matricula_alumno_unique', 'UNIQUE(matricula)', 'Ya existe un alumno registrado con ese número de matrícula.')
+    ]
 
 
 class Examen(models.Model):
@@ -106,4 +114,5 @@ class Examen(models.Model):
     def _compute_display_name(self):
         for record in self:
             record.display_name = f"Código Examen: {record.name or ''} - Carnet: {record.carnet or ''}"
+    
 
