@@ -26,6 +26,7 @@
         # 'security/ir.model.access.csv',
 	'security/autoescuela_security.xml',
 	'security/ir.model.access.csv',
+	'views/autoescuela_menus.xml',
 	#'data/autoescuela_sequence.xml',
     ],
     # only loaded in demonstration mode
