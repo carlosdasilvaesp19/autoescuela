@@ -1,9 +1,9 @@
+# -*- coding: utf-8 -*-
 {
     'name': "autoescuela",
     'summary': "Gestión de autoescuelas, profesores, alumnos y exámenes",
     'description': """
         Módulo de gestión integral para autoescuelas desarrollado en Odoo 17.
-        Permite gestionar autoescuelas, profesores, alumnos y exámenes.
     """,
     'author': "Guillermo Beltrán y Carlos Da Silva",
     'website': "https://github.com/carlosdasilvaesp19/autoescuela",
@@ -19,6 +19,10 @@
         'views/autoescuela_profesor_view.xml',
         'views/autoescuela_alumno_view.xml',
         'views/autoescuela_examen_view.xml',
+        'reports/autoescuela_alumno_report.xml',
+        'reports/autoescuela_autoescuela_report.xml',
+        'reports/autoescuela_examen_report.xml',
+        'reports/autoescuela_profesor_report.xml',
     ],
     'demo': [
         'demo/demo.xml',
