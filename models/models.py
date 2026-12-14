@@ -81,10 +81,10 @@ class Examen(models.Model):
         string='Tipo de Carnet',
         required=True,
         help="AM = Ciclomotores (hasta 50 cc), \n"
-             "A1 = Motocicletas (potencia máxima 11 kW), \n"
-             "A2 = Motocicletas (potencia máxima 35 kW), \n"
-             "A = Motocicletas y triciclos de motor, \n"
-             "B = Automóviles (MMA hasta 3.500 kg)"
+            "A1 = Motocicletas (potencia máxima 11 kW), \n"
+            "A2 = Motocicletas (potencia máxima 35 kW), \n"
+            "A = Motocicletas y triciclos de motor, \n"
+            "B = Automóviles (MMA hasta 3.500 kg)"
     )
     aprobado = fields.Boolean(string='Aprobado')
 
@@ -98,6 +98,12 @@ class Examen(models.Model):
     def create(self, vals_list):
         for vals in vals_list:
             if vals.get('name', _('Autogenerado')) == _('Autogenerado'):
-                vals['name'] = self.env['ir.sequence'].next_by_code('autoescuela.examen')
+                vals['name'] = (self.env['ir.sequence'].
+                                next_by_code('autoescuela.examen'))
         return super().create(vals_list)
+
+    @api.depends('name', 'carnet')
+    def _compute_display_name(self):
+        for record in self:
+            record.display_name = f"Código Examen: {record.name or ''} - Carnet: {record.carnet or ''}"
 
