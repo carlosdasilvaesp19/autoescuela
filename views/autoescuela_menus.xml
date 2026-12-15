@@ -21,7 +21,8 @@
     <record id="action_autoescuela_examen" model="ir.actions.act_window">
         <field name="name">Exámenes</field>
         <field name="res_model">autoescuela.examen</field>
-        <field name="view_mode">tree,form</field>
+        <field name="view_mode">tree,form,calendar</field>
+	<field name="context">{'search_default_group_by_carnet':1}</field>
     </record>
 
     <menuitem id="menu_autoescuela_root"
